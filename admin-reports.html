@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Admin | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analítica de <span>Negocio</span></span>
+                    </h1>
+                    <div class="section-subtitle">Visualización de KPIs y exportación de datos globales</div>
+                    <nav class="breadcrumb">
+                        <a href="admin-dashboard.html">Admin</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Reportes</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-bar"></i> Crecimiento de Usuarios</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="usersChart" style="height:220px;background:rgba(0,0,0,0.2);
+                            display:flex;align-items:flex-end;justify-content:space-around;
+                            padding:20px;border-radius:var(--r-md);">
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> Ingresos por Periodo</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="revenueChart" style="height:220px;background:rgba(0,0,0,0.2);
+                            display:flex;align-items:flex-end;justify-content:space-around;
+                            padding:20px;border-radius:var(--r-md);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mt-2">
+                <div class="card-header">
+                    <h3><i class="fas fa-file-export"></i> Exportación de Datos</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-2">Descarga reportes detallados en formato CSV para análisis externo.</p>
+                    <div
+                        style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;">
+                        <button onclick="exportReport('users')" class="btn btn-secondary"><i class="fas fa-users"></i>
+                            Exportar Usuarios</button>
+                        <button onclick="exportReport('tournaments')" class="btn btn-secondary"><i
+                                class="fas fa-trophy"></i> Exportar Torneos</button>
+                        <button onclick="exportReport('payments')" class="btn btn-secondary"><i
+                                class="fas fa-dollar-sign"></i> Exportar Pagos</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Modal selector torneo -->
+    <div id="tournamentSelectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tournamentSelectModal')">&times;</span>
+            <div class="modal-body">
+                <h3 class="mb-2">Seleccionar Torneo</h3>
+                <div id="tournamentOptions" style="display:grid;gap:12px;max-height:400px;overflow-y:auto;">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/exports.js"></script>
+    <script src="js/admin-reports.js"></script>
+    <script>requireRole([ROLES.ADMIN]);</script>
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Torneos | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        <span>Mis <span>Torneos</span></span>
+                    </h1>
+                    <div class="section-subtitle">Competiciones activas e historial de participación del equipo</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Torneos del Equipo</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="dashboard-grid" id="teamTournamentsList">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('teamTournamentsList');
+            try {
+                const me = await api.get('/teams/me');
+                if (!me || !me.id) {
+                    container.innerHTML = `
+                        <div class="empty-placeholder" style="grid-column:1/-1;">
+                            <i class="fas fa-users"></i>
+                            <h3>Sin equipo vinculado</h3>
+                            <p>No estás vinculado a ningún equipo registrado.</p>
+                        </div>`;
+                    return;
+                }
+                const tournaments = await api.get(`/tournaments/team/${me.id}`);
+                container.innerHTML = '';
+                if (tournaments.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-placeholder" style="grid-column:1/-1;">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Sin torneos activos</h3>
+                            <p>No estás inscrito en ningún torneo actualmente.</p>
+                        </div>`;
+                    return;
+                }
+                tournaments.forEach(t => {
+                    const card = document.createElement('div');
+                    card.className = 'entity-card';
+                    card.innerHTML = `
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+                            <h3 style="margin:0;">${t.name}</h3>
+                            <span class="status-pill ${t.status === 'active' ? 'active' : t.status === 'finished' ? 'finished' : 'pending'}">${t.status}</span>
+                        </div>
+                        <p class="text-muted text-sm" style="margin-bottom:16px;">${t.description || 'Sin descripción disponible.'}</p>
+                        <a href="tournament-detail.html?id=${t.id}" class="btn btn-outline btn-sm btn-block">
+                            <i class="fas fa-eye"></i> Ver Detalles
+                        </a>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading team tournaments:', error);
+                let msg = 'Error desconocido';
+                if (error instanceof Error) msg = error.message;
+                else if (typeof error === 'string') msg = error;
+                else if (error && error.detail) msg = typeof error.detail === 'string' ? error.detail : JSON.stringify(error.detail);
+                if (msg.includes('Team profile not found')) {
+                    container.innerHTML = `
+                        <div class="entity-card" style="grid-column:1/-1;text-align:center;border-style:dashed;">
+                            <i class="fas fa-users" style="font-size:2rem;color:var(--primary);margin-bottom:12px;display:block;"></i>
+                            <h3>¡Casi listo!</h3>
+                            <p class="text-muted" style="margin-bottom:24px;">Aún no has creado el perfil de tu equipo.</p>
+                            <a href="team-form.html" class="btn btn-primary">Crear mi Equipo</a>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `<div class="alert alert-error">Error: ${msg}</div>`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

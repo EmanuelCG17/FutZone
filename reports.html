@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes y Descargas | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Reportes y <span>Descargas</span></span>
+                    </h1>
+                    <div class="section-subtitle">Genera documentos oficiales y estadísticas del torneo</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Reportes</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="border-top: 3px solid var(--primary);">
+                <div class="card-header" style="text-align:center;padding-bottom:0;">
+                    <h2>Central de <span style="color:var(--primary);">Reportes</span></h2>
+                    <p class="text-muted" style="margin-top:8px;">Genera y descarga documentos oficiales del torneo con
+                        un solo clic.</p>
+                </div>
+                <div class="card-body">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+                        <!-- Tabla de Posiciones -->
+                        <div class="entity-card">
+                            <div style="font-size:2rem;color:var(--primary);margin-bottom:8px;"><i
+                                    class="fas fa-list-ol"></i></div>
+                            <h4>Tabla de Posiciones</h4>
+                            <p class="text-sm text-muted">Estado actual de los equipos, puntos y diferencia de goles.
+                            </p>
+                            <button onclick="downloadReport('standings')" class="btn btn-primary btn-sm btn-block">
+                                <i class="fas fa-download"></i> Descargar PDF
+                            </button>
+                        </div>
+                        <!-- Goleadores -->
+                        <div class="entity-card">
+                            <div style="font-size:2rem;color:#00ff88;margin-bottom:8px;"><i class="fas fa-bullseye"></i>
+                            </div>
+                            <h4>Tabla de Goleadores</h4>
+                            <p class="text-sm text-muted">Ranking de los jugadores con mayor número de anotaciones.</p>
+                            <button onclick="downloadReport('scorers')" class="btn btn-sm btn-block"
+                                style="border:1px solid #00ff88;color:#00ff88;background:rgba(0,255,136,0.1);">
+                                <i class="fas fa-download"></i> Descargar PDF
+                            </button>
+                        </div>
+                        <!-- Ficha Jugador -->
+                        <div class="entity-card" data-role="jugador">
+                            <div style="font-size:2rem;color:var(--accent);margin-bottom:8px;"><i
+                                    class="fas fa-id-card"></i></div>
+                            <h4>Mi Ficha Técnica</h4>
+                            <p class="text-sm text-muted">Resumen de tus estadísticas personales y trayectoria.</p>
+                            <button onclick="downloadReport('profile')" class="btn btn-secondary btn-sm btn-block">
+                                <i class="fas fa-star"></i> Generar Mi Ficha
+                            </button>
+                        </div>
+                        <!-- Reporte Equipo -->
+                        <div class="entity-card" data-role="equipo">
+                            <div style="font-size:2rem;color:var(--accent);margin-bottom:8px;"><i
+                                    class="fas fa-users"></i></div>
+                            <h4>Reporte de Equipo</h4>
+                            <p class="text-sm text-muted">Listado completo de la plantilla y detalles deportivos.</p>
+                            <button onclick="downloadReport('team')" class="btn btn-secondary btn-sm btn-block">
+                                <i class="fas fa-download"></i> Descargar Roster
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal selector de torneo -->
+    <div id="tournamentSelectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tournamentSelectModal')">&times;</span>
+            <div class="modal-body">
+                <h3 class="mb-2">Seleccionar <span style="color:var(--primary);">Torneo</span></h3>
+                <div id="tournamentOptions" style="display:grid;gap:12px;max-height:400px;overflow-y:auto;">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal selector Tipo de PDF Mixto -->
+    <div id="pdfTypeSelectModal" class="modal">
+        <div class="modal-content" style="max-width: 450px; text-align: center;">
+            <span class="close" onclick="closeModal('pdfTypeSelectModal')">&times;</span>
+            <div class="modal-body">
+                <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 class="mb-2">Tipo de <span style="color:var(--primary);">Reporte</span></h3>
+                <p class="text-muted" style="margin-bottom: 1.5rem; font-size: 0.95rem;">
+                    Este torneo mixto ha avanzado a la Fase Final. Elige qué etapa deseas descargar.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button id="btnPdfGrupos" class="btn btn-secondary btn-block" style="justify-content: center;">
+                        <i class="fas fa-list-ol"></i> Tabla de Grupos
+                    </button>
+                    <button id="btnPdfEliminatorias" class="btn btn-primary btn-block" style="justify-content: center;">
+                        <i class="fas fa-sitemap"></i> Cuadro de Eliminatorias
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/exports.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+
+</html>

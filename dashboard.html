@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <!-- Guard: redirige al login si no hay token -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/guards.js"></script>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-home"></i>
+                        <span id="welcomeMessage">Hola, <span>Usuario</span></span>
+                    </h1>
+                    <div class="section-subtitle">Bienvenido al panel de control de FutZone</div>
+                    <nav class="breadcrumb">
+                        <span>Inicio</span>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Panel Principal</span>
+                    </nav>
+                </div>
+
+                <div class="header-status">
+                    <div class="status-item">
+                        <span class="label">Estatus</span>
+                        <span class="value" style="color:var(--success);display:flex;align-items:center;gap:8px;">
+                            <span class="pulse-dot"></span> Online
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs dinámicos por rol -->
+            <div class="kpi-container" id="kpiContainer">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Grid del dashboard dinámico por rol -->
+            <div class="dashboard-grid" id="dashboardGrid">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        startLiveClock('liveTime');
+    </script>
+</body>
+
+</html>

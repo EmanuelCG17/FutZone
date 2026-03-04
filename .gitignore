@@ -1,0 +1,23 @@
+# Python
+.env
+backend/.env
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/*.db
+**/__pycache__/
+*.log
+backend/*.log
+
+# Logs and test results
+*.json
+!package.json
+!composer.json
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistema
+Thumbs.db
+desktop.ini

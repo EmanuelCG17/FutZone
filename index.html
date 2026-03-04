@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<!-- 
+  Estructura Principal HTML5
+  Esta es la página de aterrizaje (Landing Page) pública.
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutZone | Gestión Deportiva Elite</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --primary-dark: #0077ff;
+            --primary-glow: rgba(0, 210, 255, 0.3);
+            --bg-deep: #010612;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-deep);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Mesh Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(0, 119, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(0, 210, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(1, 8, 22, 1) 0%, var(--bg-deep) 100%);
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .floating-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.05;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(100px, 50px);
+            }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 85px;
+            background: rgba(1, 6, 18, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .logo img {
+            height: 45px;
+            filter: drop-shadow(0 0 8px var(--primary-glow));
+        }
+
+        .btns {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link-simple {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-link-simple:hover {
+            color: #fff;
+        }
+
+        .nav-link-simple::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link-simple:hover::after {
+            width: 100%;
+        }
+
+        .btn-premium-nav {
+            background: linear-gradient(135deg, var(--primary) 0%, #0077ff 100%);
+            color: #010816;
+            padding: 14px 32px;
+            border-radius: 100px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(0, 119, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-premium-nav:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 119, 255, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-premium-nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-premium-nav:hover::before {
+            left: 100%;
+        }
+
+        .hero {
+            padding: 200px 5% 120px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6.5rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 900;
+            max-width: 1100px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #fff 20%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: rgba(148, 163, 184, 0.9);
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin-bottom: 4rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 100px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 50px 40px;
+            border-radius: 32px;
+            transition: all 0.4s ease;
+        }
+
+        .feat-card:hover {
+            background: rgba(0, 210, 255, 0.05);
+            transform: translateY(-10px);
+            border-color: rgba(0, 210, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feat-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: block;
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+
+        .feat-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .feat-card p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .footer {
+            padding: 80px 8%;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Efectos visuales de fondo animado (Premium UI) -->
+    <div class="mesh-bg"></div>
+    <div class="floating-orb" style="top: 20%; left: 10%;"></div>
+    <div class="floating-orb" style="bottom: 10%; right: 5%; background: var(--primary-dark);"></div>
+
+    <!-- Barra de Navegación Principal -->
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="FutZone">
+            <span>FUT<span style="color:var(--primary);">ZONE</span></span>
+        </a>
+        <div class="btns">
+            <a href="login.html" class="nav-link-simple">Iniciar Sesión</a>
+            <a href="register.html" class="btn-premium-nav">REGÍSTRATE</a>
+        </div>
+    </nav>
+
+    <!-- Sección Hero (Presentación del Producto) -->
+    <section class="hero">
+        <div class="badge">Ecosistema Deportivo 2026</div>
+        <h1>Lleva tu pasión al <br><span>Nivel Elite</span></h1>
+        <p class="hero-desc">La infraestructura digital premium diseñada para clubes, jugadores y organizaciones que
+            exigen control absoluto y una ventaja competitiva real.</p>
+        <div class="btns">
+            <a href="register.html" class="btn-premium-nav" style="padding: 22px 60px; font-size: 1.1rem;">
+                COMENZAR AHORA <i class="fas fa-arrow-right" style="margin-left: 12px;"></i>
+            </a>
+            <a href="login.html" class="btn btn-outline"
+                style="border-radius: 100px; padding: 22px 60px; font-size: 1.1rem; border-width: 2px;">
+                ACCESO PANEL
+            </a>
+        </div>
+    </section>
+
+    <!-- Tarjetas de Características Principales -->
+    <div class="features">
+        <div class="feat-card">
+            <i class="fas fa-trophy"></i>
+            <h3>Torneos Pro</h3>
+            <p>Automatización completa de competencias con cuadros dinámicos y seguimiento en tiempo real de cada
+                jugada.</p>
+        </div>
+        <div class="feat-card">
+            <i class="fas fa-shield-halved"></i>
+            <h3>Club Manager</h3>
+            <p>El centro de mando definitivo para tu plantilla, finanzas y documentos legales en un solo ecosistema
+                seguro.</p>
+        </div>
+        <div class="feat-card">
+            <i class="fas fa-chart-simple"></i>
+            <h3>Deep Stats</h3>
+            <p>Análisis de rendimiento avanzado para jugadores y equipos. Mide lo que importa, mejora lo que mides.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+            <div
+                style="height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--primary), transparent); margin-bottom: 10px;">
+            </div>
+            <p style="color: #94a3b8; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px;">
+                © 2026 <span style="color: var(--primary); font-weight: 700;">FutZone Company</span>. Gestión Deportiva
+                de Elite.
+            </p>
+            <p style="color: #64748b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;">
+                Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

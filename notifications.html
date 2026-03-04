@@ -1,0 +1,671 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           NOTIFICACIONES â€” SISTEMA PREMIUM AUTí“NOMO
+           Todos los estilos son self-contained para máxima fiabilidad
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+        /* Paleta de respaldo si los tokens no cargan */
+        :root {
+            --n-primary: #00d2ff;
+            --n-success: #00e676;
+            --n-warning: #ffb300;
+            --n-danger: #ff3b5c;
+            --n-bg: #010816;
+            --n-surface: #0a1120;
+            --n-border: rgba(255, 255, 255, 0.08);
+            --n-text: #eaeaea;
+        }
+
+        /* â”€â”€ Contenedor de página â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .notif-page-content {
+            max-width: 860px;
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           HERO SECTION
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        /* ── HERO SECTION ────────────────────────────────────────── */
+        .nf-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: var(--r-xl);
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.08) 0%, rgba(10, 17, 32, 0.4) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-accent);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .nf-hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+        }
+
+        .nf-hero-left {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nf-bell-wrap {
+            width: 64px;
+            height: 64px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--r-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            box-shadow: var(--shadow-md), 0 0 20px var(--primary-glow);
+        }
+
+        .nf-hero-info h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nf-hero-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Chips de stats */
+        .nf-stats {
+            display: flex;
+            gap: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nf-stat {
+            text-align: center;
+            padding: 0.6rem 1.1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            min-width: 66px;
+        }
+
+        .nf-stat-n {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--n-text);
+            font-family: 'Outfit', system-ui, sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .nf-stat-n.accent {
+            color: var(--n-primary);
+        }
+
+        .nf-stat-l {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--n-text-3);
+            margin-top: 4px;
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           TOOLBAR
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        .nf-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ── TOOLBAR ─────────────────────────────────────────────── */
+        .nf-toolbar {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nf-chips {
+            display: flex;
+            gap: var(--sp-2);
+            padding: 6px;
+            background: var(--bg-surface);
+            border-radius: var(--r-full);
+            border: 1px solid var(--border);
+        }
+
+        .nf-chip {
+            padding: 10px 20px;
+            border-radius: var(--r-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--t-base);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nf-chip.on {
+            background: var(--primary);
+            color: var(--bg-base);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .nf-chip:not(.on):hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .nf-chip-n {
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .nf-chip.on .nf-chip-n {
+            background: rgba(0, 0, 0, 0.2);
+            color: inherit;
+        }
+
+        /* Botones de acción */
+        .nf-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           SEPARADOR DE FECHA
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        .nf-group-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin: 2.5rem 0 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nf-group-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        /* ── NOTIFICATION CARDS ───────────────────────────────────── */
+        .nf-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            transition: var(--t-base);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.4s ease both;
+        }
+
+        .nf-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nf-card.unread {
+            background: linear-gradient(90deg, var(--primary-subtle) 0%, var(--bg-surface) 100%);
+            border-color: var(--border-accent);
+        }
+
+        .nf-card.unread::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+        }
+
+        .nf-card.read {
+            opacity: 0.5;
+        }
+
+        .nf-card.read:hover {
+            opacity: 0.8;
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           TARJETA DE NOTIFICACIí“N
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        .nf-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 1rem 1.15rem 1rem 1.35rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.025);
+            margin-bottom: 0.55rem;
+            transition: all 0.22s ease;
+            animation: slideUp 0.28s ease both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Borde lateral coloreado para no leídas */
+        .nf-card.unread {
+            background: rgba(0, 210, 255, 0.03);
+            border-color: rgba(0, 210, 255, 0.15);
+            padding-left: 1.6rem;
+        }
+
+        .nf-card.unread::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14%;
+            bottom: 14%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .nf-card.unread.ti::before {
+            background: var(--n-primary);
+        }
+
+        .nf-card.unread.ts::before {
+            background: var(--n-success);
+        }
+
+        .nf-card.unread.tw::before {
+            background: var(--n-warning);
+        }
+
+        .nf-card.unread.te::before {
+            background: var(--n-danger);
+        }
+
+        .nf-card.unread:hover {
+            border-color: rgba(0, 210, 255, 0.28);
+            background: rgba(0, 210, 255, 0.05);
+            transform: translateX(3px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .nf-card.read {
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .nf-card.read:hover {
+            opacity: 0.7;
+        }
+
+        /* Icono por tipo */
+        .nf-ico {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-elevated);
+            border-radius: var(--r-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .nf-card.unread.ti .nf-ico {
+            color: var(--primary);
+            border-color: var(--primary-glow);
+        }
+
+        .nf-card.unread.ts .nf-ico {
+            color: var(--success);
+            border-color: rgba(0, 230, 118, 0.2);
+        }
+
+        .nf-card.unread.tw .nf-ico {
+            color: var(--warning);
+            border-color: rgba(255, 179, 0, 0.2);
+        }
+
+        .nf-card.unread.te .nf-ico {
+            color: var(--danger);
+            border-color: rgba(255, 59, 92, 0.2);
+        }
+
+        .nf-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nf-row1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .nf-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nf-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nf-msg {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .nf-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nf-check {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--t-base);
+        }
+
+        .nf-check:hover {
+            background: var(--primary);
+            color: var(--bg-base);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           SKELETON LOADER
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        .skel-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 1rem 1.15rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+            margin-bottom: 0.55rem;
+        }
+
+        .sh {
+            background: linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.04) 0%,
+                    rgba(255, 255, 255, 0.08) 50%,
+                    rgba(255, 255, 255, 0.04) 100%);
+            background-size: 300% 100%;
+            animation: shim 1.6s ease-in-out infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shim {
+            0% {
+                background-position: 100% 0;
+            }
+
+            100% {
+                background-position: -100% 0;
+            }
+        }
+
+        .sh-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .sh-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-top: 3px;
+        }
+
+        .sh-t {
+            height: 12px;
+            width: 55%;
+            border-radius: 6px;
+        }
+
+        .sh-m {
+            height: 11px;
+            width: 82%;
+            border-radius: 6px;
+        }
+
+        .sh-d {
+            height: 10px;
+            width: 28%;
+            border-radius: 6px;
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           ESTADO VACíO
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        /* ── EMPTY STATE ─────────────────────────────────────────── */
+        .nf-empty {
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: var(--r-xl);
+            border: 1px dashed var(--border);
+            background: var(--bg-surface);
+        }
+
+        .nf-empty-ico {
+            font-size: 3rem;
+            color: var(--text-disabled);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .nf-empty h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .nf-empty p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+
+        <main class="main-content">
+
+            <div id="messageContainer"></div>
+
+            <div class="notif-page-content">
+
+                <!-- Page Header Estándar -->
+                <div class="page-header">
+                    <div class="header-titles">
+                        <h1 class="section-title">
+                            <i class="fas fa-bell"></i>
+                            <span>Centro de <span>Notificaciones</span></span>
+                        </h1>
+                        <div class="section-subtitle">Gestiona tus mensajes y actualizaciones del sistema</div>
+                        <nav class="breadcrumb">
+                            <a href="dashboard.html">Inicio</a>
+                            <span class="breadcrumb-sep">/</span>
+                            <span>Notificaciones</span>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- â”€â”€ TOOLBAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+                <div class="nf-toolbar">
+                    <!-- Filtros por tipo -->
+                    <div class="nf-chips">
+                        <button class="nf-chip on" data-filter="all" onclick="applyFilter('all',this)">
+                            <i class="fas fa-layer-group"></i> Todas
+                            <span class="nf-chip-n" id="cnt-all">0</span>
+                        </button>
+                        <button class="nf-chip" data-filter="info" onclick="applyFilter('info',this)">
+                            <i class="fas fa-info-circle"></i> Info
+                            <span class="nf-chip-n" id="cnt-info">0</span>
+                        </button>
+                        <button class="nf-chip" data-filter="success" onclick="applyFilter('success',this)">
+                            <i class="fas fa-check-circle"></i> Éxito
+                            <span class="nf-chip-n" id="cnt-success">0</span>
+                        </button>
+                        <button class="nf-chip" data-filter="error" onclick="applyFilter('error',this)">
+                            <i class="fas fa-times-circle"></i> Error
+                            <span class="nf-chip-n" id="cnt-error">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="nf-btns">
+                        <button id="btnMarkAll" onclick="markAllAsRead()" class="btn btn-sm btn-secondary"
+                            style="display:none;">
+                            <i class="fas fa-check-double"></i> Marcar leídas
+                        </button>
+                        <button id="btnClear" onclick="clearAllNotifications()" class="btn btn-sm btn-danger"
+                            style="display:none;">
+                            <i class="fas fa-trash-alt"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- â”€â”€ LISTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+                <div id="notificationsList">
+                    <!-- Skeleton mientras carga -->
+                    <div id="skeletonLoader">
+                        <div class="skel-card">
+                            <div class="sh sh-ico"></div>
+                            <div class="sh-body">
+                                <div class="sh sh-t"></div>
+                                <div class="sh sh-m"></div>
+                                <div class="sh sh-d"></div>
+                            </div>
+                        </div>
+                        <div class="skel-card">
+                            <div class="sh sh-ico"></div>
+                            <div class="sh-body">
+                                <div class="sh sh-t" style="width:42%"></div>
+                                <div class="sh sh-m" style="width:70%"></div>
+                                <div class="sh sh-d"></div>
+                            </div>
+                        </div>
+                        <div class="skel-card">
+                            <div class="sh sh-ico"></div>
+                            <div class="sh-body">
+                                <div class="sh sh-t" style="width:65%"></div>
+                                <div class="sh sh-m"></div>
+                                <div class="sh sh-d" style="width:20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /notif-page-content -->
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+
+</html>

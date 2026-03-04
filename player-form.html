@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Jugador | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-edit"></i>
+                        <span id="formTitle">Ficha de <span>Jugador</span></span>
+                    </h1>
+                    <div class="section-subtitle">Edición y registro de información técnica del jugador</div>
+                    <nav class="breadcrumb">
+                        <a href="players.html">Jugadores</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Formulario</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="players.html" class="btn btn-secondary btn-sm">← Volver al listado</a>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="max-width:800px; margin: 0 auto;">
+                <form id="playerForm" class="premium-form">
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+
+                        <!-- Nombre -->
+                        <div class="form-group">
+                            <label for="name">Nombre Completo</label>
+                            <div class="input-group">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="name" name="name" class="form-control" required
+                                    placeholder="ej: Lionel Messi">
+                            </div>
+                        </div>
+
+                        <!-- Número -->
+                        <div class="form-group">
+                            <label for="number">Dorsal / Número</label>
+                            <div class="input-group">
+                                <i class="fas fa-tshirt input-icon"></i>
+                                <input type="number" id="number" name="number" class="form-control" min="1" max="99"
+                                    placeholder="10">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Correo Institucional (Opcional)</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="ej: jugador@futzone.com">
+                            </div>
+                        </div>
+
+                        <!-- Posición -->
+                        <div class="form-group">
+                            <label for="position">Posición en el Campo</label>
+                            <div class="input-group">
+                                <i class="fas fa-running input-icon"></i>
+                                <select id="position" name="position" class="form-control" required>
+                                    <option value="" disabled selected>Seleccione posición...</option>
+                                    <option value="Portero">PORTERO</option>
+                                    <option value="Defensa">DEFENSA</option>
+                                    <option value="Centrocampista">CENTROCAMPISTA</option>
+                                    <option value="Delantero">DELANTERO</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Team selection for Admins/Managers -->
+                        <div class="form-group" id="teamSelectGroup" style="display:none; grid-column: 1 / -1;">
+                            <label for="teamId">Equipo Asignado</label>
+                            <div class="input-group">
+                                <i class="fas fa-shield-halved input-icon"></i>
+                                <select id="teamId" name="teamId" class="form-control">
+                                    <option value="">SIN EQUIPO (AGENTE LIBRE)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions"
+                        style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 1rem;">
+                        <a href="players.html" class="btn btn-outline" style="min-width: 140px;">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary" style="min-width: 200px; font-weight: 700;">
+                            <i class="fas fa-save"></i> Guardar Ficha Técnica
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/player-form.js"></script>
+    <script>requireRole([ROLES.ADMIN, ROLES.TEAM, ROLES.PLAYER]);</script>
+</body>
+
+</html>

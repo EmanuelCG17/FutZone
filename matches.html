@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Partidos | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Calendario de <span>Partidos</span></span>
+                    </h1>
+                    <div class="section-subtitle">Programación y resultados de todos los encuentros</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Partidos</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <!-- Acciones globales si existen -->
+                </div>
+            </div>
+            <div class="filters-bar" style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center;">
+                <div class="input-group" style="width: 280px;">
+                    <i class="fas fa-filter input-icon"></i>
+                    <select id="tournamentFilter" class="form-control">
+                        <option value="">Filtrar por Torneo</option>
+                    </select>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="dashboard-grid" id="matchesList">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal editar partido -->
+    <div id="editMatchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editMatchModal')">&times;</span>
+            <div class="modal-body">
+                <h3 class="mb-2">Editar <span style="color:var(--primary);">Encuentro</span></h3>
+                <form id="editMatchForm" class="premium-form">
+                    <input type="hidden" id="editMatchId">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px; margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>Fecha del Encuentro</label>
+                            <div class="input-group">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="date" id="editDate" name="date" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora de Inicio</label>
+                            <div class="input-group">
+                                <i class="fas fa-clock input-icon"></i>
+                                <input type="time" id="editTime" name="time" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Sede / Campo Deportivo</label>
+                        <div class="input-group">
+                            <i class="fas fa-map-marker-alt input-icon"></i>
+                            <input type="text" id="editVenue" name="venue" class="form-control"
+                                placeholder="Ej: Cancha Central - Polideportivo">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Árbitro Asignado</label>
+                        <div class="input-group">
+                            <i class="fas fa-user-tie input-icon"></i>
+                            <select id="editReferee" name="referee_id" class="form-control">
+                                <option value="">Sin asignar (Pendiente)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 2; font-weight: 700;">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                        <button type="button" onclick="closeModal('editMatchModal')" class="btn btn-outline"
+                            style="flex: 1;">
+                            Cerrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/match-edit.js"></script>
+    <script src="js/matches.js"></script>
+</body>
+
+</html>

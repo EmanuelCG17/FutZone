@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Panel de <span>Administración</span></span>
+                    </h1>
+                    <div class="section-subtitle">Gestión global de la infraestructura FutZone</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Administración</span>
+                    </nav>
+                </div>
+
+                <div class="header-status">
+                    <div class="status-item">
+                        <span class="label">SISTEMA</span>
+                        <span class="value" style="color:var(--primary);display:flex;align-items:center;gap:8px;">
+                            <span class="pulse-dot"></span> Activo
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="messageContainer"></div>
+
+            <!-- KPIs -->
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <span class="kpi-label">Usuarios Totales</span>
+                    <span class="kpi-value" id="kpiUsers">0</span>
+                    <span class="kpi-trend">Cuentas registradas</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Equipos</span>
+                    <span class="kpi-value" id="kpiTeams">0</span>
+                    <span class="kpi-trend">Clubes inscritos</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Jugadores</span>
+                    <span class="kpi-value" id="kpiPlayers">0</span>
+                    <span class="kpi-trend">Plantilla global</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Árbitros</span>
+                    <span class="kpi-value" id="kpiReferees">0</span>
+                    <span class="kpi-trend">Cuerpo arbitral</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Torneos Activos</span>
+                    <span class="kpi-value" id="kpiTournaments">0</span>
+                    <span class="kpi-trend" style="color:var(--primary);">En curso</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Partidos</span>
+                    <span class="kpi-value" id="kpiMatches">0</span>
+                    <span class="kpi-trend">Total disputados</span>
+                </div>
+            </div>
+
+
+            <!-- Grid de cards -->
+            <div class="dashboard-grid">
+                <!-- Estado del Sistema -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-server"></i> Estado del Sistema</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-label">Base de Datos</span>
+                            <span class="status-pill active">Operativo</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Servidor API</span>
+                            <span class="status-pill active">En Línea</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sincronización</span>
+                            <span class="info-value">Real-time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actividad Reciente -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock-rotate-left"></i> Actividad Reciente</h3>
+                    </div>
+                    <div class="card-body" id="recentActivity">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestión Rápida -->
+            <div class="card mt-2">
+                <div class="card-header">
+                    <h3><i class="fas fa-bolt"></i> Gestión Rápida</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                        <a href="admin-users.html" class="btn btn-secondary">
+                            <i class="fas fa-users"></i> Gestionar Usuarios
+                        </a>
+                        <a href="tournaments.html" class="btn btn-secondary">
+                            <i class="fas fa-trophy"></i> Gestionar Torneos
+                        </a>
+                        <a href="teams.html" class="btn btn-secondary">
+                            <i class="fas fa-shield-halved"></i> Gestionar Clubes
+                        </a>
+                        <a href="referees.html" class="btn btn-secondary">
+                            <i class="fas fa-id-badge"></i> Gestionar Árbitros
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+    <script>
+        requireRole([ROLES.ADMIN]);
+        startLiveClock('liveTime');
+    </script>
+</body>
+
+</html>

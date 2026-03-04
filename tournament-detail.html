@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha del Torneo | FutZone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        <span>Ficha del <span>Torneo</span></span>
+                    </h1>
+                    <div class="section-subtitle">Configuración, premios y equipos inscritos</div>
+                    <nav class="breadcrumb">
+                        <a href="tournaments.html">Torneos</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Detalle</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="tournaments.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-arrow-left"></i> Volver al listado
+                    </a>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card mb-3" id="tournamentDetail">
+                <div class="loader"></div>
+            </div>
+            <h2 class="section-title">Equipos <span>Inscritos</span></h2>
+            <div class="dashboard-grid" id="enrolledTeamsList"></div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/tournaments.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = getQueryParam('id');
+            if (id) { loadTournamentDetail(id); }
+            else { window.location.href = 'tournaments.html'; }
+        });
+    </script>
+</body>
+
+</html>

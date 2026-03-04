@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Torneo | FutZone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        <span id="formTitle">Configurar <span>Torneo</span></span>
+                    </h1>
+                    <div class="section-subtitle">Ajustes de fechas, formato y parámetros de competencia</div>
+                    <nav class="breadcrumb">
+                        <a href="tournaments.html">Torneos</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Formulario</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="tournaments.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-arrow-left"></i> Volver al listado
+                    </a>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="max-width:750px; margin: 0 auto;">
+                <form id="tournamentForm" class="premium-form">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="name">Nombre de la Competencia</label>
+                        <div class="input-group">
+                            <i class="fas fa-trophy input-icon"></i>
+                            <input type="text" id="name" name="name" class="form-control"
+                                placeholder="Ej: Supercopa FutZone 2026" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-bottom:1.5rem;">
+                        <div class="form-group">
+                            <label for="startDate">Fecha de Inicio</label>
+                            <div class="input-group">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="date" id="startDate" name="startDate" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">Cierre de Competencia</label>
+                            <div class="input-group">
+                                <i class="fas fa-calendar-check input-icon"></i>
+                                <input type="date" id="endDate" name="endDate" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Formato de Juego</label>
+                        <div class="input-group">
+                            <i class="fas fa-sitemap input-icon"></i>
+                            <select id="type" name="type" class="form-control">
+                                <option value="League">LIGA (TODOS CONTRA TODOS)</option>
+                                <option value="Knockout">ELIMINATORIA DIRECTA</option>
+                                <option value="Mixed">MIXTO (GRUPOS + PLAYOFFS)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="tournaments.html" class="btn btn-outline">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary" style="min-width:200px;font-weight:700;">
+                            <i class="fas fa-save"></i> Guardar Configuración
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/tournaments.js"></script>
+    <script>requireRole([ROLES.ADMIN, ROLES.ORGANIZER]);</script>
+</body>
+
+</html>

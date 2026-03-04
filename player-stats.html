@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas de Jugador | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Estadísticas de <span>Jugador</span></span>
+                    </h1>
+                    <div class="section-subtitle">Rendimiento individual, goles y participaciones</div>
+                    <nav class="breadcrumb">
+                        <a href="players.html">Jugadores</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Estadísticas</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+
+            <!-- Selector de jugador en card premium -->
+            <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
+                <div class="input-group" style="max-width: 400px;">
+                    <i class="fas fa-running input-icon"></i>
+                    <select id="playerSelect" onchange="loadPlayerStats(this.value)" class="form-control">
+                        <option value="">Selecciona un jugador...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenido de estadísticas (oculto hasta selección) -->
+            <div id="statsContent" style="display:none;">
+                <div class="card mb-3" style="display:flex;align-items:center;gap:24px;padding:1.5rem;">
+                    <div class="person-avatar" id="playerNumberDisplay"
+                        style="width:72px;height:72px;font-size:1.6rem;">#</div>
+                    <div>
+                        <h2 id="playerNameDisplay" style="margin-bottom:4px;">Nombre Jugador</h2>
+                        <p id="playerTeamDisplay" class="text-muted">Equipo: -</p>
+                    </div>
+                </div>
+                <div
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:32px;">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-futbol"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Partidos</div>
+                            <div class="kpi-value" id="statMatches">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(0,230,118,0.1);color:var(--success);"><i
+                                class="fas fa-bullseye"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Goles</div>
+                            <div class="kpi-value" id="statGoals">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(255,215,0,0.1);color:#ffd700;"><i
+                                class="fas fa-square"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Amarillas</div>
+                            <div class="kpi-value" id="statYellowCards">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(255,59,92,0.1);color:var(--danger);"><i
+                                class="fas fa-square"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Rojas</div>
+                            <div class="kpi-value" id="statRedCards">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="placeholder" class="empty-placeholder">
+                <i class="fas fa-user-circle"></i>
+                <h3>Selecciona un jugador</h3>
+                <p>Elige un atleta del selector para visualizar sus estadísticas completas.</p>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/player-stats.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de írbitro | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-id-card"></i>
+                        <span id="formTitle">Registro de <span>Árbitro</span></span>
+                    </h1>
+                    <div class="section-subtitle">Información profesional y datos de contacto del colegiado</div>
+                    <nav class="breadcrumb">
+                        <a href="referees.html">Árbitros</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Formulario</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="max-width:650px; margin: 0 auto;">
+                <form id="refereeForm" class="premium-form">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="name">Nombre Completo del Colegiado *</label>
+                        <div class="input-group">
+                            <i class="fas fa-user-tie input-icon"></i>
+                            <input type="text" id="name" name="name" class="form-control" required
+                                placeholder="Ej: Juan Pérez García">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label for="license_number">Número de Licencia Oficial</label>
+                        <div class="input-group">
+                            <i class="fas fa-id-badge input-icon"></i>
+                            <input type="text" id="license_number" name="license_number" class="form-control"
+                                placeholder="Ej: ARB-2024-001">
+                        </div>
+                        <small class="text-xs text-muted" style="margin-top: 4px; display: block;">Opcional. Si aún no
+                            cuenta con acreditación, déjelo en blanco.</small>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="form-group">
+                            <label for="email">Contacto Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="arbitro@futzone.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono de Enlace</label>
+                            <div class="input-group">
+                                <i class="fas fa-phone-alt input-icon"></i>
+                                <input type="tel" id="phone" name="phone" class="form-control"
+                                    placeholder="Ej: +57 300 123 4567">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions"
+                        style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 1rem;">
+                        <a href="dashboard.html" class="btn btn-outline" style="min-width: 130px;">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary" style="min-width: 200px; font-weight: 700;">
+                            <i class="fas fa-save"></i> Guardar Registro Profesional
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/referee-form.js"></script>
+</body>
+
+</html>

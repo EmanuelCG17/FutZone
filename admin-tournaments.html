@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Torneos | FutZone Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        <span>Gestión de <span>Torneos</span></span>
+                    </h1>
+                    <div class="section-subtitle">Configuración y administración de competiciones</div>
+                    <nav class="breadcrumb">
+                        <a href="admin-dashboard.html">Admin</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Torneos</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="tournament-form.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Crear Torneo
+                    </a>
+                </div>
+            </div>
+
+            <div id="messageContainer"></div>
+
+            <div class="card table-wrapper" id="tournamentsTableContainer" style="padding:0;">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/admin-tournaments.js"></script>
+    <script>
+        requireRole([ROLES.ADMIN]);
+    </script>
+</body>
+
+</html>

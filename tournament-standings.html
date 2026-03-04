@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Posiciones | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-list-ol"></i>
+                        <span>Tabla de <span>Posiciones</span></span>
+                    </h1>
+                    <div class="section-subtitle">Clasificación en tiempo real del torneo seleccionado</div>
+                    <nav class="breadcrumb">
+                        <a href="standings.html">Posiciones</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Por Torneo</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card table-wrapper" id="standingsContainer">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/standings.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = getQueryParam('id');
+            if (id) { loadStandings(id); }
+            else { window.location.href = 'standings.html'; }
+        });
+    </script>
+</body>
+
+</html>

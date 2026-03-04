@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbitros | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-id-badge"></i>
+                        <span>Gestión de <span>Árbitros</span></span>
+                    </h1>
+                    <div class="section-subtitle">Panel de administración del cuerpo arbitral</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Árbitros</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <button onclick="showAddRefereeModal()" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Nuevo Árbitro
+                    </button>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+
+            <div class="dashboard-grid" id="refereesList">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Añadir Árbitro -->
+    <div id="addRefereeModal" class="modal">
+        <div class="modal-content" style="max-width:500px;">
+            <span class="close" onclick="closeModal('addRefereeModal')">&times;</span>
+            <div class="modal-body">
+                <h3 class="mb-2">Añadir <span style="color:var(--primary);">Árbitro</span></h3>
+                <form id="addRefereeForm" class="premium-form">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <div class="input-group">
+                            <i class="fas fa-user-tie input-icon"></i>
+                            <input type="text" id="name" name="name" class="form-control" required
+                                placeholder="Ej: Pierluigi Collina">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="license_number">Número de Licencia</label>
+                        <div class="input-group">
+                            <i class="fas fa-id-card input-icon"></i>
+                            <input type="text" id="license_number" name="license_number" class="form-control"
+                                placeholder="Ej: FIFA-2024-001">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="arbitro@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono de Contacto</label>
+                        <div class="input-group">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="phone" name="phone" class="form-control"
+                                placeholder="+34 600 000 000">
+                        </div>
+                    </div>
+                    <div class="form-actions" style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-block" style="font-weight: 700;">
+                            <i class="fas fa-save"></i> Guardar Árbitro
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/referees.js"></script>
+    <script>requireRole([ROLES.ADMIN, ROLES.ORGANIZER]);</script>
+</body>
+
+</html>

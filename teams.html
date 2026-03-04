@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Clubes e <span>Inscritos</span></span>
+                    </h1>
+                    <div class="section-subtitle">Gestión oficial de equipos y sus credenciales</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Equipos</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="team-form.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Crear Nuevo Equipo
+                    </a>
+                </div>
+            </div>
+
+            <div id="messageContainer"></div>
+
+            <div class="card table-wrapper" style="padding: 1.5rem;">
+                <div class="dashboard-grid" id="teamsList">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js?v=2"></script>
+    <script src="js/utils.js?v=2"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/auth.js?v=2"></script>
+    <script src="js/sidebar.js?v=2"></script>
+    <script src="js/role-guards.js?v=2"></script>
+    <script src="js/teams.js?v=2"></script>
+</body>
+
+</html>

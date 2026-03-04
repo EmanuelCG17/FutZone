@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas de Equipo | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Estadísticas de <span>Equipo</span></span>
+                    </h1>
+                    <div class="section-subtitle">Balance de victorias, goles y solidez defensiva</div>
+                    <nav class="breadcrumb">
+                        <a href="teams.html">Equipos</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Estadísticas</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+
+            <!-- Selector en card premium -->
+            <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
+                <div class="input-group" style="max-width: 400px;">
+                    <i class="fas fa-shield-halved input-icon"></i>
+                    <select id="teamSelect" onchange="loadTeamStats(this.value)" class="form-control">
+                        <option value="">Selecciona un equipo...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="statsContent" style="display:none;">
+                <div class="card mb-3" style="padding:1.5rem;">
+                    <h2 id="teamNameDisplay" style="margin-bottom:4px;">Nombre Equipo</h2>
+                    <p id="teamCoachDisplay" class="text-muted">Entrenador: -</p>
+                </div>
+                <div
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-futbol"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Partidos</div>
+                            <div class="kpi-value" id="statMatches">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(0,230,118,0.1);color:var(--success);"><i
+                                class="fas fa-trophy"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Victorias</div>
+                            <div class="kpi-value" id="statWins">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(0,210,255,0.1);color:var(--primary);"><i
+                                class="fas fa-bullseye"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Goles</div>
+                            <div class="kpi-value" id="statGoals">0</div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(255,179,0,0.1);color:var(--warning);"><i
+                                class="fas fa-shield-alt"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Vallas Inv.</div>
+                            <div class="kpi-value" id="statCleanSheets">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Rendimiento Reciente</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="formDisplay" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                                <!-- W D L circles rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-futbol"></i> Goles por Partido</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="goalsChart"
+                                style="height:160px;display:flex;align-items:flex-end;justify-content:space-around;padding:8px;background:rgba(0,0,0,0.15);border-radius:10px;margin-top:4px;">
+                                <!-- Bars generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="placeholder" class="empty-placeholder">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Selecciona un equipo</h3>
+                <p>Elige un club del selector para visualizar sus estadísticas completas de temporada.</p>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/team-stats.js"></script>
+</body>
+
+</html>

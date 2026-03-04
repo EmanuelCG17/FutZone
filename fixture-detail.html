@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Jornada | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-sitemap"></i>
+                        <span>Detalle de <span>Jornada</span></span>
+                    </h1>
+                    <div class="section-subtitle">Distribución de encuentros y horarios programados</div>
+                    <nav class="breadcrumb">
+                        <a href="tournament-fixture.html">Fixture</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Jornada</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div id="matchdayContainer">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/fixture.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tournamentId = getQueryParam('tournamentId');
+            const matchday = getQueryParam('matchday');
+            if (tournamentId && matchday) {
+                loadMatchdayDetail(tournamentId, matchday);
+            } else {
+                window.location.href = 'tournament-fixture.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

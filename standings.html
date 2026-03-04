@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Posiciones | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-list-ol"></i>
+                        <span>Tabla de <span>Posiciones</span></span>
+                    </h1>
+                    <div class="section-subtitle">Clasificación oficial y estadísticas de rendimiento</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Posiciones</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <div class="input-group" style="flex: 1; min-width: 260px; max-width: 400px;">
+                        <i class="fas fa-trophy input-icon"></i>
+                        <select id="tournamentSelect" onchange="loadStandings(this.value)" class="form-control">
+                            <option value="">Selecciona un torneo...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:32px;">
+                <div class="card table-wrapper" id="standingsContainer">
+                    <p class="text-muted" style="padding: 1.5rem;">Selecciona un torneo para ver la tabla de posiciones.
+                    </p>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-futbol" style="color:var(--primary);"></i> Goleadores</h3>
+                        </div>
+                        <div class="card-body" id="topScorersContainer">
+                            <p class="text-muted text-sm">Selecciona un torneo.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-halved" style="color:var(--primary-dark);"></i> Valla Menos
+                                Vencida</h3>
+                        </div>
+                        <div class="card-body" id="leastConcededContainer">
+                            <p class="text-muted text-sm">Selecciona un torneo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/standings.js"></script>
+</body>
+
+</html>

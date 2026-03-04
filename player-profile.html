@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+    <style>
+        /* Estilos específicos del perfil */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--bg-base);
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.8rem;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 12px;
+            background: var(--bg-glass-light);
+            border-radius: var(--r-full);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .stat-card {
+            background: var(--bg-glass-light);
+            padding: var(--sp-5);
+            border-radius: var(--r-lg);
+            text-align: center;
+            border: 1px solid var(--border-glass);
+            transition: var(--t-base);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            background: var(--primary-subtle);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Mi <span>Perfil</span></span>
+                    </h1>
+                    <div class="section-subtitle">Gestiona tu información personal y estadísticas</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Perfil</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <button onclick="showEditModal()" class="btn btn-primary btn-sm">
+                        <i class="fas fa-pen"></i> Editar Información
+                    </button>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+
+            <!-- Tarjeta de Perfil -->
+            <div class="card mb-3">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Cargando...</h2>
+                        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                            <span class="profile-badge" id="profileRole">Rol</span>
+                            <span class="profile-badge" id="profileNumber"
+                                style="background:var(--accent);border-color:var(--accent);color:#000;display:none;">#00</span>
+                        </div>
+                        <p id="profileEmail" class="text-muted" style="margin-bottom:4px;">usuario@email.com</p>
+                        <p id="profilePosition" style="color:var(--primary);font-weight:600;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas de Temporada (solo jugadores) -->
+            <div id="playerStatsSection" style="display:none;">
+                <h3 class="section-title" style="margin-bottom:16px;">Rendimiento de <span>Temporada</span></h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statMatches">0</div>
+                        <div class="stat-label">Partidos Jugados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statGoals">0</div>
+                        <div class="stat-label">Goles Marcados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statAssists">0</div>
+                        <div class="stat-label">Asistencias</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statMinutes">0</div>
+                        <div class="stat-label">Minutos</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Editar Perfil -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content" style="max-width:500px;">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <div class="modal-body">
+                <h3 class="mb-2">Editar <span style="color:var(--primary);">Perfil</span></h3>
+                <form id="editProfileForm" onsubmit="saveProfile(event)">
+                    <div class="form-group">
+                        <label for="editName">Nombre Completo</label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="editName" class="form-control" required placeholder="Su nombre">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Correo Electrónico</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="editEmail" class="form-control" required
+                                placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 2; font-weight: 700;">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                        <button type="button" onclick="closeEditModal()" class="btn btn-outline" style="flex: 1;">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

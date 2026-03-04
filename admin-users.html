@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Usuarios | FutZone Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Gestión de <span>Usuarios</span></span>
+                    </h1>
+                    <div class="section-subtitle">Administración de cuentas y permisos del sistema</div>
+                    <nav class="breadcrumb">
+                        <a href="admin-dashboard.html">Admin</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Usuarios</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrapper" style="min-width: 250px;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearch" placeholder="Buscar por email o nombre..."
+                            style="width: 100%;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="messageContainer"></div>
+
+            <div class="card table-wrapper" id="usersTableContainer" style="padding:0;">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Editar Usuario -->
+    <div id="modalOverlay" class="modal">
+        <div class="modal-content" style="max-width:500px;">
+            <!-- Encabezado -->
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div>
+                    <div class="modal-title">Panel de <span style="color:var(--primary);">Control</span></div>
+                    <div class="modal-subtitle">Administración de Usuario</div>
+                </div>
+                <button class="close" onclick="closeUserModal()"
+                    style="position:static;margin-left:auto;">&times;</button>
+            </div>
+
+            <!-- Cuerpo -->
+            <form id="editUserForm" class="modal-body">
+                <input type="hidden" name="userId" id="editUserId">
+
+                <div class="form-group">
+                    <label>Identidad del Usuario</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-circle input-icon"></i>
+                        <input type="text" id="editUserName" class="form-control" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Privilegios de Acceso</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-shield input-icon"></i>
+                        <select name="role" id="editUserRole" class="form-control">
+                            <option value="admin">Administrador Master</option>
+                            <option value="organizer">Organizador de Torneos</option>
+                            <option value="team">Representante de Club</option>
+                            <option value="player">Jugador Registrado</option>
+                            <option value="referee">Cuerpo Arbitral</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado de Cuenta</label>
+                    <div class="input-group">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <select name="status" id="editUserStatus" class="form-control">
+                            <option value="active">Activo / Con Acceso</option>
+                            <option value="inactive">Inactivo / Bloqueado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Clave Maestra (solo al escalar a Admin) -->
+                <div id="masterKeyWrapper" style="display:none;margin-bottom:20px;padding:16px;
+                    background:var(--danger-subtle);border:1px dashed rgba(255,59,92,0.3);border-radius:var(--r-md);">
+                    <label style="color:var(--danger);font-size:0.7rem;font-weight:800;text-transform:uppercase;
+                        letter-spacing:1px;margin-bottom:10px;display:block;">
+                        <i class="fas fa-lock" style="margin-right:5px;"></i> Clave Maestra Requerida
+                    </label>
+                    <input type="password" id="masterKeyInput" class="form-control"
+                        placeholder="Ingrese clave para modificar Admin">
+                    <p style="color:var(--danger);font-size:0.65rem;margin-top:8px;opacity:0.8;">
+                        Esta acción requiere autorización de nivel superior.
+                    </p>
+                </div>
+
+                <div id="modalMessageContainer"></div>
+
+                <div class="modal-footer" style="padding:0;">
+                    <button type="submit" class="btn btn-primary" style="flex:2;">
+                        <i class="fas fa-check"></i> Confirmar Cambios
+                    </button>
+                    <button type="button" onclick="closeUserModal()" class="btn btn-ghost" style="flex:1;">
+                        Cerrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/admin-users.js"></script>
+    <script>
+        requireRole([ROLES.ADMIN]);
+    </script>
+</body>
+
+</html>

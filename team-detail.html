@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del Equipo | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Perfil del <span>Equipo</span></span>
+                    </h1>
+                    <div class="section-subtitle">Información institucional, plantilla y gestión académica</div>
+                    <nav class="breadcrumb">
+                        <a href="teams.html">Equipos</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Perfil</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="teams.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-arrow-left"></i> Volver al listado
+                    </a>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card mb-3" id="teamDetail">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Inscripción a Torneos (solo para dueños del equipo) -->
+            <div id="tournamentRegistrationSection" style="display:none;margin-bottom:3rem;">
+                <h2 class="section-title">Inscripción a <span>Torneos</span></h2>
+                <div class="card" id="tournamentRegistrationCard">
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <!-- Postulación para jugadores -->
+            <div id="playerRecruitmentSection" style="display:none;margin-bottom:3rem;">
+                <div class="card"
+                    style="border:1px dashed rgba(0,210,255,0.3);background:rgba(0,210,255,0.04);text-align:center;padding:2rem;">
+                    <i class="fas fa-paper-plane"
+                        style="font-size:2.5rem;color:var(--primary);margin-bottom:1rem;display:block;"></i>
+                    <h3 style="margin-bottom:8px;">¿Quieres jugar en este equipo?</h3>
+                    <p class="text-muted mb-2" style="margin-top:8px;">Postúlate ahora y comparte el link a tu mejor
+                        jugada.</p>
+                    <button class="btn btn-primary" onclick="showApplicationModal()">
+                        <i class="fas fa-paper-plane"></i> Postularme
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gestión de Postulaciones (admin/equipo) -->
+            <div id="teamManagementSection" style="display:none;margin-bottom:3rem;">
+                <h2 class="section-title">Gestión de <span>Postulaciones</span></h2>
+                <div id="applicationsList" class="dashboard-grid"></div>
+            </div>
+
+            <h2 class="section-title">Plantilla de <span>Jugadores</span></h2>
+            <div class="dashboard-grid" id="teamPlayersList"></div>
+
+            <!-- Modal Postulación -->
+            <div id="appModal" class="modal">
+                <div class="modal-content" style="max-width:520px;">
+                    <span class="close" onclick="closeModal('appModal')">&times;</span>
+                    <div class="modal-header">
+                        <div class="modal-icon"><i class="fas fa-paper-plane"></i></div>
+                        <div>
+                            <div class="modal-title">Enviar <span style="color:var(--primary);">Postulación</span>
+                            </div>
+                            <div class="modal-subtitle">Muestra tu talento al equipo</div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <form id="appForm" class="premium-form">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                                <div class="form-group">
+                                    <label>Peso (kg)</label>
+                                    <div class="input-group">
+                                        <i class="fas fa-weight input-icon"></i>
+                                        <input type="text" id="appWeight" class="form-control" placeholder="ej: 75kg">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Estatura (cm)</label>
+                                    <div class="input-group">
+                                        <i class="fas fa-arrows-alt-v input-icon"></i>
+                                        <input type="text" id="appHeight" class="form-control" placeholder="ej: 180cm">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                                <div class="form-group">
+                                    <label>Pie Hábil</label>
+                                    <div class="input-group">
+                                        <i class="fas fa-shoe-prints input-icon"></i>
+                                        <select id="appFoot" class="form-control">
+                                            <option value="derecho">Derecho</option>
+                                            <option value="izquierdo">Izquierdo</option>
+                                            <option value="ambidiestro">Ambidiestro</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Posición</label>
+                                    <div class="input-group">
+                                        <i class="fas fa-running input-icon"></i>
+                                        <input type="text" id="appPosition" class="form-control"
+                                            placeholder="ej: Delantero" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Trayectoria Deportiva</label>
+                                <div class="input-group">
+                                    <i class="fas fa-history input-icon" style="top: 15px;"></i>
+                                    <textarea id="appCareer" class="form-control" rows="3"
+                                        placeholder="Clubes anteriores, logros..."
+                                        style="padding-top: 10px;"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Link de Video (Jugadas/Resumen)</label>
+                                <div class="input-group">
+                                    <i class="fab fa-youtube input-icon"></i>
+                                    <input type="url" id="videoLink" class="form-control"
+                                        placeholder="https://youtube.com/..." required>
+                                </div>
+                                <small class="text-xs text-muted" style="margin-top:4px;display:block;">Youtube, Drive,
+                                    etc.</small>
+                            </div>
+                            <div class="form-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                                <button type="submit" class="btn btn-primary" style="flex:1; font-weight: 700;">
+                                    <i class="fas fa-paper-plane"></i> Enviar Ahora
+                                </button>
+                                <button type="button" class="btn btn-ghost"
+                                    onclick="closeModal('appModal')">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Dorsal -->
+            <div id="dorsalModal" class="modal">
+                <div class="modal-content" style="max-width:400px;">
+                    <span class="close" onclick="closeModal('dorsalModal')">&times;</span>
+                    <div class="modal-header">
+                        <div class="modal-icon"><i class="fas fa-hashtag"></i></div>
+                        <div>
+                            <div class="modal-title">Editar <span style="color:var(--primary);">Dorsal</span></div>
+                            <div class="modal-subtitle" id="dorsalPlayerName"></div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <form id="dorsalForm">
+                            <input type="hidden" id="dorsalPlayerId">
+                            <div class="form-group">
+                                <label>Nuevo Número</label>
+                                <div class="input-group">
+                                    <i class="fas fa-tshirt input-icon"></i>
+                                    <input type="number" id="newDorsal" class="form-control" placeholder="ej: 10"
+                                        required min="1" max="99" style="font-size:1.5rem;text-align:center;">
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary btn-block" style="font-weight: 700;">
+                                    <i class="fas fa-save" style="margin-right: 8px;"></i> Guardar Cambio
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Inscripción Torneo -->
+            <div id="tournamentModal" class="modal">
+                <div class="modal-content" style="max-width:520px;">
+                    <span class="close" onclick="closeModal('tournamentModal')">&times;</span>
+                    <div class="modal-header">
+                        <div class="modal-icon"><i class="fas fa-trophy"></i></div>
+                        <div>
+                            <div class="modal-title">Inscribirse a <span style="color:var(--primary);">Torneo</span>
+                            </div>
+                            <div class="modal-subtitle">Selecciona una competición disponible</div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <div id="tournamentsList" class="dashboard-grid"
+                            style="grid-template-columns: 1fr; gap: 1rem; max-height: 400px; overflow-y: auto; padding: 4px;">
+                            <!-- Se puebla dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/teams.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = getQueryParam('id');
+            if (id) { loadTeamDetail(id); }
+            else { window.location.href = 'teams.html'; }
+        });
+    </script>
+</body>
+
+</html>

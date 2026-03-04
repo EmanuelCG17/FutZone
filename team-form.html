@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Equipo | FutZone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-shield-halved"></i>
+                        <span id="formTitle">Ficha de <span>Equipo</span></span>
+                    </h1>
+                    <div class="section-subtitle">Gestión de identidad, escudo y parámetros del club</div>
+                    <nav class="breadcrumb">
+                        <a href="teams.html">Equipos</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Formulario</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <a href="team-detail.html" class="btn btn-secondary btn-sm">← Volver a Mi Equipo</a>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="card" style="max-width:600px; margin: 0 auto;">
+                <form id="teamForm" class="premium-form">
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label for="name">Nombre Oficial del Club</label>
+                        <div class="input-group">
+                            <i class="fas fa-shield-halved input-icon"></i>
+                            <input type="text" id="name" name="name" class="form-control"
+                                placeholder="Ej: Real FutZone FC" required>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="tournament_id" name="tournament_id">
+                    <div id="tournamentSelector" style="display:none;"></div>
+
+                    <div class="form-actions"
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 1rem;">
+                        <a href="team-detail.html" class="btn btn-outline" style="min-width: 120px;">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary" style="min-width: 180px; font-weight: 700;">
+                            <i class="fas fa-check-circle"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js?v=2"></script>
+    <script src="js/utils.js?v=2"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/auth.js?v=2"></script>
+    <script src="js/sidebar.js?v=2"></script>
+    <script src="js/role-guards.js?v=2"></script>
+    <script src="js/team-form.js?v=2"></script>
+    <script>requireRole([ROLES.ADMIN, ROLES.TEAM, ROLES.USER]);</script>
+</body>
+
+</html>

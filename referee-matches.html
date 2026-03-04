@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Asignaciones | FutZone Árbitro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/premium.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar"><!-- Dynamic Sidebar --></aside>
+        <main class="main-content">
+            <!-- Page Header Estándar -->
+            <div class="page-header">
+                <div class="header-titles">
+                    <h1 class="section-title">
+                        <i class="fas fa-whistle"></i>
+                        <span>Mis <span>Asignaciones</span></span>
+                    </h1>
+                    <div class="section-subtitle">Partidos asignados para impartir justicia deportiva</div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Inicio</a>
+                        <span class="breadcrumb-sep">/</span>
+                        <span>Mis Partidos</span>
+                    </nav>
+                </div>
+            </div>
+            <div id="messageContainer"></div>
+            <div class="dashboard-grid" id="myMatchesList">
+                <div class="loader"></div>
+            </div>
+        </main>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/role-guards.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/matches.js"></script>
+    <script>
+        requireRole([ROLES.REFEREE]);
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRefereeAssignedMatches();
+        });
+
+        async function loadRefereeAssignedMatches() {
+            const listContainer = document.getElementById('myMatchesList');
+            try {
+                // Sincronización de seguridad: Asegurar que el refereeId esté en cookies
+                if (!getCookie('refereeId') && (getCookie('userRole') === 'referee' || getCookie('userRole') === 'referi')) {
+                    try {
+                        const prof = await api.get('/referees/me');
+                        if (prof && prof.id) setCookie('refereeId', prof.id);
+                    } catch (e) { console.error("Error sincronizando perfil:", e); }
+                }
+
+                // Llamada al endpoint especializado
+                const matches = await api.get('/matches/my-assigned');
+                listContainer.innerHTML = '';
+
+                if (!matches || matches.length === 0) {
+                    listContainer.innerHTML = `
+                        <div class="empty-placeholder" style="grid-column:1/-1;">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Sin asignaciones pendientes</h3>
+                            <p>Te notificaremos cuando se te asigne un nuevo encuentro.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                matches.forEach(match => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <span class="badge badge-info">${match.tournament_name || 'Torneo'}</span>
+                            <span class="text-xs text-muted">${formatDate(match.date)}</span>
+                        </div>
+                        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+                            <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                                <div class="person-avatar">${(match.home_team_name || '?')[0]}</div>
+                                <span style="font-weight:700;font-size:1.05rem;">${match.home_team_name}</span>
+                            </div>
+                            <div style="color:var(--primary);font-weight:800;font-size:0.9rem;letter-spacing:2px;">VS</div>
+                            <div style="display:flex;align-items:center;gap:12px;width:100%;justify-content:flex-end;">
+                                <span style="font-weight:700;font-size:1.05rem;text-align:right;">${match.away_team_name}</span>
+                                <div class="person-avatar">${(match.away_team_name || '?')[0]}</div>
+                            </div>
+                        </div>
+                        <div class="card-footer" style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+                            <a href="match-detail.html?id=${match.id}" class="btn btn-primary btn-block">
+                                <i class="fas fa-clipboard"></i> Gestionar Acta
+                            </a>
+                        </div>
+                    `;
+                    listContainer.appendChild(card);
+                });
+            } catch (error) {
+                listContainer.innerHTML = `<div class="card alert-error">${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
