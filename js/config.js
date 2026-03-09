@@ -4,7 +4,7 @@
  */
 const CONFIG = {
     // ⚠️ REEMPLAZA ESTA URL CON EL DOMINIO DE TU BACKEND EN RAILWAY UNA VEZ DESPLEGADO ⚠️
-    RAILWAY_API_URL: 'https://futzone-backend-production.up.railway.app/api/v1',
+    RAILWAY_API_URL: 'https://futzone-production.up.railway.app/api/v1',
 
     // Detecta automáticamente si está en local (tu PC) o producción (Railway)
     get API_URL() {
