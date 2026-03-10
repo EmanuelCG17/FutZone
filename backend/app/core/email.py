@@ -73,11 +73,8 @@ class EmailService:
         print(f"[RESEND API] Preparing to send to: {to_email}")
         try:
             params: resend.Emails.SendParams = {
-                # Resend requires setting up a custom domain to send emails arbitrarily,
-                # but it allows sending emails from 'onboarding@resend.dev' directly to the
-                # account owner's email address (the one used to create the API key) for testing.
-                # If sending to an arbitrary email fails on Free tier, it will error nicely.
-                "from": "onboarding@resend.dev",
+                # Now that the domain is verified, we can send from our custom domain
+                "from": "FutZone <notificaciones@futzone.site>",
                 "to": [to_email],
                 "subject": subject,
                 "html": html_content,
