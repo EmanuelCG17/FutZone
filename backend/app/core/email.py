@@ -25,13 +25,15 @@ class EmailService:
 
     def _get_template(self, title: str, content: str, cta_text: Optional[str] = None, cta_link: Optional[str] = None) -> str:
         """
-        Genera una plantilla HTML estandarizada para los correos.
+        Genera una plantilla HTML utilizando CSS en línea para garantizar compatibilidad móvil.
         """
         cta_html = ""
         if cta_text and cta_link:
             cta_html = f"""
             <div style="text-align: center; margin: 30px 0;">
-                <a href="{cta_link}" class="cta-button">{cta_text}</a>
+                <a href="{cta_link}" style="display: inline-block; background-color: #0077ff; color: #ffffff !important; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;">
+                    {cta_text}
+                </a>
             </div>
             """
 
@@ -40,30 +42,28 @@ class EmailService:
         <html>
         <head>
             <meta charset="UTF-8">
-            <style>
-                body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }}
-                .container {{ max-width: 600px; margin: 40px auto; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }}
-                .header {{ background: #020c1b; padding: 40px 20px; text-align: center; }}
-                .content {{ padding: 40px 30px; color: #333; line-height: 1.6; }}
-                .cta-button {{ display: inline-block; background: linear-gradient(135deg, #00d2ff 0%, #0077ff 100%); color: white !important; padding: 18px 45px; text-decoration: none; border-radius: 30px; font-weight: bold; text-shadow: none; }}
-                .footer {{ background: #020c1b; padding: 25px; text-align: center; color: #8892b0; font-size: 13px; }}
-                h2 {{ color: #0077ff; margin-top: 0; }}
-            </style>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body>
-            <div class="container">
-                <div class="header">
-                    <img src="https://futzone.site/img/logo.png" alt="FutZone Logo" style="max-width: 200px; height: auto;">
-                </div>
-                <div class="content">
-                    <h2>{title}</h2>
-                    {content}
-                    {cta_html}
-                </div>
-                <div class="footer">
-                    <p>© 2026 FutZone. Revolucionando la gestión deportiva.</p>
-                </div>
-            </div>
+        <body style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <tr>
+                    <td style="background-color: #020c1b; padding: 30px; text-align: center;">
+                        <img src="https://futzone.site/img/logo.png" alt="FutZone Logo" style="max-width: 180px; height: auto; display: block; margin: 0 auto;">
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 40px 30px; color: #333333; line-height: 1.6; font-size: 16px;">
+                        <h2 style="color: #0077ff; margin-top: 0; font-size: 24px;">{title}</h2>
+                        {content}
+                        {cta_html}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="background-color: #020c1b; padding: 20px; text-align: center; color: #8892b0; font-size: 13px;">
+                        <p style="margin: 0;">© 2026 FutZone. Revolucionando la gestión deportiva.</p>
+                    </td>
+                </tr>
+            </table>
         </body>
         </html>
         """
