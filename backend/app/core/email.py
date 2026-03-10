@@ -118,8 +118,10 @@ class EmailService:
             print(f"[PREVIEW] Email would be sent to {message['To']}")
             return True
         try:
-            with smtplib.SMTP(self.smtp_host, self.smtp_port) as server:
-                server.starttls()
+            # Use SMTP_SSL immediately (port 465) instead of SMTP + starttls (port 587)
+            # Railway often blocks 587 even on Hobby plans due to spamhaus rules.
+            port_to_use = 465 if self.smtp_port == 587 else self.smtp_port
+            with smtplib.SMTP_SSL(self.smtp_host, port_to_use) as server:
                 if self.smtp_user and self.smtp_password:
                     server.login(self.smtp_user, self.smtp_password)
                 server.send_message(message)
