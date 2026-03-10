@@ -112,14 +112,14 @@ class EmailService:
             title=f"¡Bienvenid@ a FutZone!",
             content=content,
             cta_text="IR AL DASHBOARD",
-            cta_link="https://futzone.site/login.html"
+            cta_link="http://127.0.0.1:5500/login.html"
         )
         
         return self._send(to_email, "¡Bienvenid@ a FutZone! ⚽", html)
 
     def send_password_reset_email(self, to_email: str, token: str) -> bool:
         """Send a password reset email"""
-        reset_link = f"https://futzone.site/reset-password.html?token={token}"
+        reset_link = f"http://127.0.0.1:5500/reset-password.html?token={token}"
         
         content = f"""
         <p>Has solicitado restablecer tu contraseña en FutZone.</p>
@@ -147,7 +147,7 @@ class EmailService:
             title="¡Nuevo Equipo Inscrito!",
             content=content,
             cta_text="VER TORNEO",
-            cta_link="https://futzone.site/admin-tournaments.html"
+            cta_link="http://127.0.0.1:5500/admin-tournaments.html"
         )
         
         return self._send(to_email, f"Nuevo Equipo en {tournament_name} 🏆", html)
@@ -167,7 +167,7 @@ class EmailService:
             title="Nueva Asignación de Arbitraje",
             content=content,
             cta_text="VER MIS PARTIDOS",
-            cta_link="https://futzone.site/referee-matches.html"
+            cta_link="http://127.0.0.1:5500/referee-matches.html"
         )
         
         return self._send(to_email, "Nueva Asignación de Partido", html)
@@ -189,7 +189,7 @@ class EmailService:
             title=f"Actualización de Solicitud: {team_name}",
             content=content,
             cta_text="VER MI EQUIPO" if is_accepted else "BUSCAR OTROS EQUIPOS",
-            cta_link="https://futzone.site/player-profile.html" if is_accepted else "https://futzone.site/teams.html"
+            cta_link="http://127.0.0.1:5500/player-profile.html" if is_accepted else "http://127.0.0.1:5500/teams.html"
         )
         
         return self._send(to_email, f"Tu solicitud a {team_name} fue {status_text.lower()}", html)
@@ -206,7 +206,7 @@ class EmailService:
             title="¡Has recibido una Invitación!",
             content=content,
             cta_text="VER INVITACIÓN",
-            cta_link="https://futzone.site/notifications.html"
+            cta_link="http://127.0.0.1:5500/notifications.html"
         )
         
         return self._send(to_email, f"Invitación Oficial de {team_name} ⚽", html)

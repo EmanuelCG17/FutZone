@@ -8,8 +8,13 @@ from app.api.v1.api import api_router
 from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
+import os
+from fastapi.staticfiles import StaticFiles
 
-# --- INICIALIZACIÓN DE BASE DE DATOS ---
+# --- SERVE STATIC FILES ---
+img_dir = os.path.join(os.path.dirname(__file__), "img")
+os.makedirs(img_dir, exist_ok=True)
+
 # Crea todas las tablas en MySQL definidas en nuestros modelos (SQLAlchemy)
 # si es que aún no existen. bind=engine conecta la metadata con la base de datos real.
 Base.metadata.create_all(bind=engine)
@@ -21,6 +26,7 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
+app.mount("/img", StaticFiles(directory=img_dir), name="img")
 
 # --- SMART MANUAL CORS MIDDLEWARE ---
 # CORS (Cross-Origin Resource Sharing) es un mecanismo de seguridad de los navegadores.
