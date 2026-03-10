@@ -1,14 +1,14 @@
 """
 Servicio de correo para enviar notificaciones del sistema.
 """
-import smtplib
 import os
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
-from email.mime.image import MIMEImage
+import resend
 from typing import Optional
 from pathlib import Path
 from app.core.config import settings
+
+# Initialize Resend API Key
+resend.api_key = "re_8mrh5Wst_FQTr6TsjHHYNBJmqPxBn5vk5"
 
 class EmailService:
     """Clase para gestionar el envío de correos electrónicos profesionales."""
@@ -20,14 +20,7 @@ class EmailService:
         smtp_user: Optional[str] = settings.SMTP_USER,
         smtp_password: Optional[str] = settings.SMTP_PASSWORD
     ):
-        self.smtp_host = smtp_host
-        self.smtp_port = smtp_port
-        self.smtp_user = smtp_user
-        # Remove any spaces if entered manually in config or env
-        self.smtp_password = smtp_password.replace(" ", "") if smtp_password else None
-        
-        # Calculate base directory (root of the project)
-        # backend/app/core/email.py -> backend/app/core -> backend/app -> backend -> root
+        # We keep the init signature same so we don't break other files calling EmailService()
         self.base_dir = Path(__file__).resolve().parent.parent.parent.parent
 
     def _get_template(self, title: str, content: str, cta_text: Optional[str] = None, cta_link: Optional[str] = None) -> str:
@@ -60,7 +53,7 @@ class EmailService:
         <body>
             <div class="container">
                 <div class="header">
-                    <img src="cid:logo" alt="FutZone Logo" style="max-width: 200px; height: auto;">
+                    <h1 style="color: white; margin: 0;">FUTZONE</h1>
                 </div>
                 <div class="content">
                     <h2>{title}</h2>
@@ -75,60 +68,26 @@ class EmailService:
         </html>
         """
 
-    def _attach_logo(self, message: MIMEMultipart) -> None:
-        """Helper para adjuntar el logo y configurar el CID"""
-        # img/logo.png relativo a la raíz del proyecto
-        logo_path = self.base_dir / "img" / "logo.png"
-        
-        # Fallback for dev environment hardcoded path if relative fails
-        if not logo_path.exists():
-             # Try absolute path from user's desktop as fallback
-            logo_path = Path(r"c:/Users/57317/Desktop/Futzone/img/logo.png")
-
-        if logo_path.exists():
-            try:
-                with open(logo_path, 'rb') as f:
-                    img_data = f.read()
-                    msgImage = MIMEImage(img_data)
-                    msgImage.add_header('Content-ID', '<logo>')
-                    msgImage.add_header('Content-Disposition', 'inline', filename='logo.png')
-                    message.attach(msgImage)
-            except Exception as e:
-                print(f"Warning: Could not attach logo: {e}")
-        else:
-             print(f"Warning: Logo not found at {logo_path}")
-
-    def _create_message(self, to_email: str, subject: str, html_content: str) -> MIMEMultipart:
-        """Crea el objeto de mensaje de correo con encabezados estándar"""
-        message = MIMEMultipart("related")
-        message["Subject"] = subject
-        message["From"] = f"FutZone <{self.smtp_user}>"
-        message["To"] = to_email
-        
-        msgAlternative = MIMEMultipart('alternative')
-        message.attach(msgAlternative)
-        msgAlternative.attach(MIMEText(html_content, "html"))
-        
-        self._attach_logo(message)
-        return message
-
-    def _send(self, message: MIMEMultipart) -> bool:
-        """Envía el mensaje vía SMTP usando la configuración cargada"""
-        if not self.smtp_user or not self.smtp_password:
-            print(f"[PREVIEW] Email would be sent to {message['To']}")
-            return True
+    def _send(self, to_email: str, subject: str, html_content: str) -> bool:
+        """Envía el correo a través de la API de Resend por HTTP (evita bloqueos SMTP)"""
+        print(f"[RESEND API] Preparing to send to: {to_email}")
         try:
-            # Use SMTP_SSL immediately (port 465) instead of SMTP + starttls (port 587)
-            # Railway often blocks 587 even on Hobby plans due to spamhaus rules.
-            port_to_use = 465 if self.smtp_port == 587 else self.smtp_port
-            with smtplib.SMTP_SSL(self.smtp_host, port_to_use) as server:
-                if self.smtp_user and self.smtp_password:
-                    server.login(self.smtp_user, self.smtp_password)
-                server.send_message(message)
-            print(f"SUCCESS: Email sent to {message['To']}")
+            params: resend.Emails.SendParams = {
+                # Resend requires setting up a custom domain to send emails arbitrarily,
+                # but it allows sending emails from 'onboarding@resend.dev' directly to the
+                # account owner's email address (the one used to create the API key) for testing.
+                # If sending to an arbitrary email fails on Free tier, it will error nicely.
+                "from": "onboarding@resend.dev",
+                "to": [to_email],
+                "subject": subject,
+                "html": html_content,
+            }
+            
+            email = resend.Emails.send(params)
+            print(f"SUCCESS: Email sent via Resend API. ID: {email.get('id')}")
             return True
         except Exception as e:
-            print(f"ERROR: SMTP Error sending email to {message['To']}: {type(e).__name__}: {str(e)}")
+            print(f"ERROR: Resend API Error for {to_email}: {type(e).__name__}: {str(e)}")
             import traceback
             traceback.print_exc()
             return False
@@ -158,8 +117,7 @@ class EmailService:
             cta_link="http://127.0.0.1:5500/login.html"
         )
         
-        msg = self._create_message(to_email, "¡Bienvenid@ a FutZone! ⚽", html)
-        return self._send(msg)
+        return self._send(to_email, "¡Bienvenid@ a FutZone! ⚽", html)
 
     def send_password_reset_email(self, to_email: str, token: str) -> bool:
         """Send a password reset email"""
@@ -177,8 +135,7 @@ class EmailService:
             cta_link=reset_link
         )
         
-        msg = self._create_message(to_email, "Recuperación de Contraseña - FutZone ⚽", html)
-        return self._send(msg)
+        return self._send(to_email, "Recuperación de Contraseña - FutZone ⚽", html)
 
     def send_tournament_registration_email(self, to_email: str, organizer_name: str, team_name: str, tournament_name: str) -> bool:
         """Notify organizer about a new team registration"""
@@ -195,8 +152,7 @@ class EmailService:
             cta_link="http://127.0.0.1:5500/admin-tournaments.html"
         )
         
-        msg = self._create_message(to_email, f"Nuevo Equipo en {tournament_name} 🏆", html)
-        return self._send(msg)
+        return self._send(to_email, f"Nuevo Equipo en {tournament_name} 🏆", html)
 
     def send_match_assignment_email(self, to_email: str, referee_name: str, match_info: str) -> bool:
         """Notify referee about a new match assignment"""
@@ -216,8 +172,7 @@ class EmailService:
             cta_link="http://127.0.0.1:5500/referee-matches.html"
         )
         
-        msg = self._create_message(to_email, "Nueva Asignación de Partido", html)
-        return self._send(msg)
+        return self._send(to_email, "Nueva Asignación de Partido", html)
 
     def send_application_status_email(self, to_email: str, player_name: str, team_name: str, status: str) -> bool:
         """Notify player about their application status"""
@@ -239,8 +194,7 @@ class EmailService:
             cta_link="http://127.0.0.1:5500/player-profile.html" if is_accepted else "http://127.0.0.1:5500/teams.html"
         )
         
-        msg = self._create_message(to_email, f"Tu solicitud a {team_name} fue {status_text.lower()}", html)
-        return self._send(msg)
+        return self._send(to_email, f"Tu solicitud a {team_name} fue {status_text.lower()}", html)
 
     def send_invitation_email(self, to_email: str, player_name: str, team_name: str) -> bool:
         """Notify player about a new team invitation"""
@@ -257,8 +211,7 @@ class EmailService:
             cta_link="http://127.0.0.1:5500/notifications.html"
         )
         
-        msg = self._create_message(to_email, f"Invitación Oficial de {team_name} ⚽", html)
-        return self._send(msg)
+        return self._send(to_email, f"Invitación Oficial de {team_name} ⚽", html)
 
 # Instancia global del servicio de correo
 email_service = EmailService()
