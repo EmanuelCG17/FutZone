@@ -1,5 +1,5 @@
 from typing import Any, List
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, BackgroundTasks
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm import Session
 from app.api import deps
@@ -34,23 +34,13 @@ def create_user(
     *,
     db: Session = Depends(deps.get_db),
     user_in: UserCreate,
+    background_tasks: BackgroundTasks,
 ) -> Any:
     """
     Registrar un nuevo usuario en FutZone.
-
-    Seguridad aplicada:
-    1. Validación de contraseña (schema-level, sin contexto) → ya ejecutada por Pydantic
-    2. Validación de contraseña (endpoint-level, con contexto completo del usuario)
-    3. Verificación de email duplicado con respuesta de timing constante (anti-enumeration)
-    4. Hash Argon2 de la contraseña antes de persistir
-    5. Mensajes de error genéricos (no revelan qué exactamente falló)
-
-    TODO: Agregar rate-limiting con slowapi (pip install slowapi) para
-          limitar a 5 intentos por IP por minuto en producción.
     """
+    # ... rest of validation code remains ...
     # ── PASO 1: Validación de contraseña con contexto completo ──────────────
-    # Se vuelve a validar aquí con nombre, email y rol para los checks de
-    # datos personales. La validación del schema ya ejecutó los checks básicos.
     context = {
         "full_name": user_in.full_name or "",
         "email": user_in.email,
@@ -59,23 +49,16 @@ def create_user(
     try:
         validate_password_policy(user_in.password, context)
     except ValueError as e:
-        # DEPURACIÓN: Mostrar el error real
         raise HTTPException(status_code=400, detail=str(e))
 
-    # ── PASO 2: Verificar email duplicado ────────────────────────────────────
-    # ANTI-TIMING: Se realiza el hash SIEMPRE para evitar que el tiempo de
-    # respuesta revele si el usuario ya existe o no.
     hashed_pw = security.get_password_hash(user_in.password)
-
     existing_user = db.query(User).filter(User.email == user_in.email).first()
     if existing_user:
-        # Respuesta genérica: no confirmar si el email ya está registrado
         raise HTTPException(status_code=400, detail=_REG_GENERIC_ERROR)
 
-    # ── PASO 3: Crear usuario ────────────────────────────────────────────────
     user = User(
         email=user_in.email,
-        hashed_password=hashed_pw,  # Argon2 hash pre-computado
+        hashed_password=hashed_pw,
         full_name=user_in.full_name,
         role=user_in.role
     )
@@ -95,15 +78,17 @@ def create_user(
                 type="info"
             )
             db.add(notif)
-
-        email_service.send_welcome_email(
+        db.commit()
+        
+        # Enviar correo en segundo plano para no bloquear la respuesta HTTP
+        background_tasks.add_task(
+            email_service.send_welcome_email,
             to_email=user.email,
             user_name=user.full_name or user.email,
             user_role=user.role
         )
-        db.commit()
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"Error post-registro (notificaciones/correo): {e}")
 
     return user
 
