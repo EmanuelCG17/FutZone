@@ -25,42 +25,67 @@ class EmailService:
 
     def _get_template(self, title: str, content: str, cta_text: Optional[str] = None, cta_link: Optional[str] = None) -> str:
         """
-        Genera una plantilla HTML utilizando CSS en línea para garantizar compatibilidad móvil.
+        Genera una plantilla HTML a prueba de balas (Bulletproof) garantizada para funcionar en Outlook, Gmail y iOS Mail.
         """
         cta_html = ""
         if cta_text and cta_link:
             cta_html = f"""
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="{cta_link}" style="display: inline-block; background-color: #0077ff; color: #ffffff !important; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: bold; font-family: Arial, sans-serif; font-size: 16px;">
-                    {cta_text}
-                </a>
-            </div>
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 30px; margin-bottom: 30px;">
+                <tr>
+                    <td align="center">
+                        <table border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="center" style="border-radius: 8px;" bgcolor="#0077ff">
+                                    <a href="{cta_link}" target="_blank" style="font-size: 16px; font-family: Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 8px; padding: 15px 35px; border: 1px solid #0077ff; display: inline-block; font-weight: bold;">{cta_text}</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
             """
 
         return f"""
-        <!DOCTYPE html>
-        <html>
+        <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        <html xmlns="http://www.w3.org/1999/xhtml">
         <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <title>{title}</title>
         </head>
-        <body style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: Helvetica, Arial, sans-serif;">
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout: fixed; background-color: #f4f4f4; padding: 20px 0;">
                 <tr>
-                    <td style="background-color: #020c1b; padding: 30px; text-align: center;">
-                        <img src="https://futzone.site/img/logo.png" alt="FutZone Logo" style="max-width: 180px; height: auto; display: block; margin: 0 auto;">
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 40px 30px; color: #333333; line-height: 1.6; font-size: 16px;">
-                        <h2 style="color: #0077ff; margin-top: 0; font-size: 24px;">{title}</h2>
-                        {content}
-                        {cta_html}
-                    </td>
-                </tr>
-                <tr>
-                    <td style="background-color: #020c1b; padding: 20px; text-align: center; color: #8892b0; font-size: 13px;">
-                        <p style="margin: 0;">© 2026 FutZone. Revolucionando la gestión deportiva.</p>
+                    <td align="center">
+                        <!-- Cajas principales -->
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            
+                            <!-- Cabecera / Logo -->
+                            <tr>
+                                <td align="center" bgcolor="#020c1b" style="padding: 30px 20px;">
+                                    <a href="https://futzone.site" target="_blank" style="text-decoration: none;">
+                                        <img src="https://futzone.site/img/logo.png" alt="FutZone" width="180" border="0" style="display: block; width: 100%; max-width: 180px; font-family: Helvetica, sans-serif; color: #ffffff; font-size: 24px; font-weight: bold; text-align: center;" />
+                                    </a>
+                                </td>
+                            </tr>
+                            
+                            <!-- Contenido Principal -->
+                            <tr>
+                                <td bgcolor="#ffffff" style="padding: 40px 30px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; color: #333333;">
+                                    <h2 style="color: #0077ff; margin-top: 0; font-size: 24px;">{title}</h2>
+                                    {content}
+                                    {cta_html}
+                                </td>
+                            </tr>
+                            
+                            <!-- Footer -->
+                            <tr>
+                                <td align="center" bgcolor="#020c1b" style="padding: 20px; font-family: Helvetica, Arial, sans-serif; font-size: 13px; color: #8892b0;">
+                                    <p style="margin: 0;">© 2026 FutZone. Revolucionando la gestión deportiva.</p>
+                                </td>
+                            </tr>
+                            
+                        </table>
                     </td>
                 </tr>
             </table>
