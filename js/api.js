@@ -149,6 +149,10 @@ const api = {
             // Muestra un indicador de carga (loader) global
             toggleLoader(true);
 
+            // Evitar errores 404 por trailing slash en producción
+            if (endpoint.endsWith('/') && endpoint.length > 1) {
+                endpoint = endpoint.slice(0, -1);
+            }
             console.log(`[API Request] ${method} ${CONFIG.API_URL}${endpoint}`);
             // Realiza la petición Fetch usando la URL base de CONFIG
             const response = await fetch(`${CONFIG.API_URL}${endpoint}`, config);
@@ -190,7 +194,7 @@ const api = {
         } catch (error) {
             console.error('API Error:', error);
             if (error.message === 'Failed to fetch' || error.message.includes('NetworkError')) {
-                throw new Error('No se pudo conectar con el servidor. Verifica que el Backend esté encendido en el puerto 8002.');
+                throw new Error('No se pudo conectar con el servidor. Verifica tu conexión o que el backend esté funcionando.');
             }
             throw error;
         } finally {
